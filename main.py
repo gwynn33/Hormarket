@@ -7,6 +7,7 @@ from blueprints.cli_commands.crud_operations import crud_bp
 from blueprints.staff_bp_page.staff_bp import staff_bp
 from blueprints.market_bp_page.market_bp import market_bp
 from blueprints.cli_commands.add_bulky_data import add_data_bp
+from blueprints.cli_commands.product_commands import p_cmd_bp
 from flask_login import LoginManager
 from blueprints.database.models import User_account,Staff
 from blueprints.fn.functions import StaffIID,UserID
@@ -28,7 +29,8 @@ def create_app():
     app.register_blueprint(recreate_bp)
     app.register_blueprint(crud_bp)
     app.register_blueprint(add_data_bp)
-
+    app.register_blueprint(p_cmd_bp)
+    
     """flask-login & connecting it with Flask"""
     #Creating the LoginManager instance
     login_manager = LoginManager()

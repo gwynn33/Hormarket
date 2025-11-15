@@ -69,18 +69,15 @@ def staff():
 
 @staff_bp.route('/api/chart-data', methods=['GET'])
 def get_chart_data():
-    """API endpoint pour récupérer les données du graphique"""
     data = generate_chart_data()
     return jsonify(data['category_data'])
 
-# OPTIONNEL: Si tu veux vraiment générer des images matplotlib
 @staff_bp.route('/api/matplotlib-chart', methods=['GET'])
 def generate_matplotlib_chart():
     """Génère un graphique matplotlib et le retourne en base64"""
     data = generate_chart_data()
     category_data = data['category_data']
     
-    # Créer le graphique avec matplotlib
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.bar(category_data['categories'], category_data['quantities'], color='steelblue')
     ax.set_xlabel('Category')
@@ -89,7 +86,6 @@ def generate_matplotlib_chart():
     plt.xticks(rotation=45)
     plt.tight_layout()
     
-    # Convertir en base64
     buffer = io.BytesIO()
     plt.savefig(buffer, format='png', dpi=100)
     buffer.seek(0)

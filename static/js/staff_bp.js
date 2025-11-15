@@ -1,6 +1,5 @@
-// staff_bp.js
 
-// Navigation entre pages
+// Dom manipulations khdamin
 document.addEventListener('DOMContentLoaded', function() {
     initNavigation();
     loadChartData();
@@ -11,11 +10,9 @@ function initNavigation() {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             
-            // Remove active from all
             document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             
-            // Add active to current
             this.classList.add('active');
             const pageId = this.getAttribute('data-page');
             document.getElementById(pageId).classList.add('active');
@@ -23,13 +20,12 @@ function initNavigation() {
     });
 }
 
-// Charger les données depuis l'API Flask
+// jib data mn flask 
 async function loadChartData() {
     try {
         const response = await fetch('/api/chart-data');
         const data = await response.json();
         
-        // Créer les graphiques avec Chart.js
         createBarChart(data);
         createPieChart(data);
         
@@ -118,7 +114,7 @@ function createPieChart(data) {
     });
 }
 
-// OPTIONNEL: Si tu veux afficher l'image matplotlib directement
+
 async function loadMatplotlibChart() {
     try {
         const response = await fetch('/api/matplotlib-chart');

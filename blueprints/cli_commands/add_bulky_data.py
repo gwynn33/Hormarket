@@ -13,42 +13,34 @@ def add_data():
         try:
             user_accounts = []
             
-            # User Account 1
             ua1 = User_account(user_id=1, user_email="mohammed.alami@gmail.com", is_user=True)
             ua1.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua1)
             
-            # User Account 2
             ua2 = User_account(user_id=2, user_email="fatima.bennani@gmail.com", is_user=True)
             ua2.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua2)
             
-            # User Account 3
             ua3 = User_account(user_id=3, user_email="youssef.amrani@gmail.com", is_user=True)
             ua3.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua3)
             
-            # User Account 4
             ua4 = User_account(user_id=4, user_email="khadija.idrissi@gmail.com", is_user=True)
             ua4.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua4)
             
-            # User Account 5
             ua5 = User_account(user_id=5, user_email="omar.tazi@gmail.com", is_user=True)
             ua5.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua5)
             
-            # User Account 6
             ua6 = User_account(user_id=6, user_email="salma.benjelloun@gmail.com", is_user=True)
             ua6.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua6)
             
-            # User Account 7
             ua7 = User_account(user_id=7, user_email="hamza.chakir@gmail.com", is_user=True)
             ua7.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua7)
             
-            # User Account 8
             ua8 = User_account(user_id=8, user_email="aicha.squalli@gmail.com", is_user=True)
             ua8.set_password("Gwynnistrash12@@@Ali")
             user_accounts.append(ua8)
@@ -56,12 +48,12 @@ def add_data():
             session.add_all(user_accounts)
             session.flush()
             
-            # ========== ADMIN ACCOUNT ==========
+            """========== ADMIN ACCOUNT =========="""
             admin = Admin(admin_id=1, admin_email="admin@store.ma")
             admin.set_password("Gwynnistrash12@@@Ali")
             session.add(admin)
             
-            # ========== STAFF ACCOUNTS ==========
+            """========== STAFF ACCOUNTS =========="""
             staff1 = Staff(staff_id=1, staff_email="staff1@store.ma", is_staff=True)
             staff1.set_password("Gwynnistrash12@@@Ali")
             
@@ -70,9 +62,9 @@ def add_data():
             
             session.add_all([staff1, staff2])
             
-            # ========== PRODUCTS ==========
+            """========== PRODUCTS =========="""
             products = [
-                # Drinks
+                #Drinks
                 Product(product_id=1, product_name="Coca Cola", product_categorie="drinks", 
                         product_price=8, current_stock_quantity=150, 
                         product_entering_date=date(2024, 11, 1), product_expiration_date=date(2025, 6, 1)),
@@ -152,7 +144,7 @@ def add_data():
             session.add_all(products)
             session.flush()
 
-            # ========== USERS (Profiles) ==========
+            """ ========== USERS (Profiles) =========="""
             users = [
                 User(user_id=1, user_fullname="Mohammed Alami", user_region="Casablanca", 
                      user_phone="0612345678", user_sign_up_date=date(2023, 5, 15), 
@@ -188,7 +180,7 @@ def add_data():
             ]
             session.add_all(users)
 
-            # ========== ORDERS ==========
+            """========== ORDERS =========="""
             orders = [
                 Order(order_id=1, user_id=1, product_id=1, order_date=date(2024, 11, 10), 
                       product_quantity=6, order_total_price=48),
@@ -213,7 +205,7 @@ def add_data():
             ]
             session.add_all(orders)
 
-            # ========== STOCK HISTORY ==========
+            """========== STOCK HISTORY =========="""
             stock_history = [
                 StockHistory(stock_history_id=1, product_id=1, quantity_change=150, 
                              quantity_after=150, change_date=date(2024, 11, 1), change_type="initial_stock"),
@@ -238,9 +230,9 @@ def add_data():
             ]
             session.add_all(stock_history)
 
-            # Commit everything
+            # Commiting :)
             session.commit()
-            click.echo("✅ All Data Added Successfully!")
+            click.echo("All Data Added Successfully!")
 
         except Exception as e:
             session.rollback()
